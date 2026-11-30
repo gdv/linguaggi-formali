@@ -4,11 +4,40 @@
 
 
 \begin{frame}[fragile]
-	\frametitle{Linguaggi e Computabilità: Lezione 21}
+        \frametitle{Linguaggi e Computabilità: Lezione 21}
 \begin{enumerate}
 \item
-Passaggio Espressioni regolari a $\epsilon$-NFA
+Macchine di Turing
 \end{enumerate}
+\end{frame}
+
+
+\begin{frame}[fragile]
+        \frametitle{Una macchina di Turing per $\zero^n\uno^m$, $n\geq m\geq 0$}
+        Alfabeto $\{\zero,\uno,\due,B\}$; stati $q_0,\dots,q_5$, con $q_0$ iniziale e $q_5$ accettante.
+
+
+        \begin{center}
+                \small
+                \begin{tabular}{c|cccc}
+                        & $\zero$ & $\uno$ & $\due$ & $B$ \\
+                        \midrule
+                        $q_0$ & $(q_1,\due,R)$ & --- & --- & $(q_5,B,R)$ \\
+                        $q_1$ & $(q_1,\zero,R)$ & $(q_2,\due,R)$ & $(q_1,\due,R)$ & $(q_5,B,R)$ \\
+                        $q_2$ & --- & $(q_3,\uno,L)$ & --- & $(q_3,B,L)$ \\
+                        $q_3$ & $(q_3,\zero,L)$ & $(q_3,\uno,L)$ & $(q_3,\due,L)$ & $(q_4,B,R)$ \\
+                        $q_4$ & $(q_1,\due,R)$ & --- & $(q_4,\due,R)$ & $(q_5,B,R)$ \\
+                        $*q_5$ & --- & --- & --- & --- \\
+                \end{tabular}
+        \end{center}
+
+        % \begin{itemize}
+        % 	\item $q_1$: cerca il primo $\uno$ non marcato verso destra.
+        % 	\item $q_2$: verifica che dopo quell'$\uno$ ci sia un altro $\uno$ oppure $B$.
+        % 	\item $q_3$: torna all'inizio del nastro.
+        % 	\item $q_4$: cerca il prossimo $\zero$ non marcato; se non ne trova, accetta.
+        % 	\item Se la transizione non è definita (``---'') la macchina rifiuta.
+        % \end{itemize}
 \end{frame}
 
 
