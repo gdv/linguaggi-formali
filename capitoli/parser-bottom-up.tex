@@ -24,6 +24,32 @@ maniglia: (1) la presenza di $\epsilon$-produzioni causa dei loop infiniti, perc
 $\epsilon$ produzioni che possiamo aggiungere senza modificare la forma sentenziale attuale, e perchè potrei avere più
 produzioni compatibili con il segmento o, ancora, segmenti compatibili ma sovrapposti.
 
+\begin{example}\label{exa:maniglia}
+Sia $G$ la grammatica con le produzioni $S\to \mathtt{a}A\mathtt{c}$ e $A\to A\mathtt{b} \mid \mathtt{b}$, e sia
+$\mathtt{abbc}$ il testo.
+Un parser bottom-up parte dalla forma sentenziale $\mathtt{abbc}$ e ad ogni passo sostituisce la maniglia con la testa
+della produzione.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Forma sentenziale & Maniglia (segmento, produzione) & Passo\\
+\midrule
+$\mathtt{abbc}$ & $\mathtt{b}$ (la prima), $A\to \mathtt{b}$ & riduzione\\
+$\mathtt{a}A\mathtt{bc}$ & $A\mathtt{b}$, $A\to A\mathtt{b}$ & riduzione\\
+$\mathtt{a}A\mathtt{c}$ & $\mathtt{a}A\mathtt{c}$, $S\to \mathtt{a}A\mathtt{c}$ & riduzione\\
+$S$ & & accettazione\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nella seconda riga il segmento $\mathtt{b}$ è compatibile con $A\to\mathtt{b}$, ma ridurlo porterebbe a
+$\mathtt{a}AA\mathtt{c}$, che non può più essere ridotta a $S$: la maniglia corretta è quindi $A\mathtt{b}$.
+L'albero di parsing ottenuto è il seguente.
+
+\begin{center}
+\includestandalone[width=12em]{parse-03-01}
+\end{center}
+\end{example}
+
 
 
 

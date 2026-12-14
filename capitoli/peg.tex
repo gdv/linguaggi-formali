@@ -87,7 +87,22 @@ $A$, $(\zero A \uno)?$, $A$, $(\zero A \uno)$, \uno,
 $B$, $(\uno B \due)?$, $\uno B \due$, $B$.
 
 Il parsing cerca di calcolare il valore $T[S,1]$: ciò richiede di calcolare $T[A !\uno, 1]$.
-Rappresentiamo questa situazione con il diagramma delle chiamate ricorsive.\lepo{Completare con il diagramma delle chiamate ricorsive}
+Rappresentiamo questa situazione con il diagramma delle chiamate ricorsive, in cui ogni nodo è un valore della tabella $T$
+e i figli sono i valori necessari per calcolarlo.
+
+\begin{center}
+\includestandalone[width=\textwidth]{peg-chiamate}
+\end{center}
+
+Il calcolo di $T[S,1]$ richiede quattro sottoespressioni, valutate da sinistra verso destra.
+La prima, $\&(A\,!\uno)$, calcola $T[A,1]=4$ (la sottostringa \zero\zero\uno\uno) tramite le chiamate
+$T[A,2]=2$ e $T[A,3]=0$, perchè in posizione 3 non c'è uno \zero e l'operatore $?$ permette di riconoscere la stringa vuota;
+poi verifica che in posizione 5 non ci sia \uno e termina con successo senza consumare input.
+La seconda, $\zero\kleene$, consuma i due \zero iniziali.
+La terza, $B$ in posizione 3, ripete il ragionamento di $A$ e riconosce \uno\uno\due\due, con $T[B,3]=4$.
+Infine $!.$ ha successo perchè la posizione 7 è la fine dell'input.
+Quindi $T[S,1]=2+4=6$ è la lunghezza dell'intero input, che viene riconosciuto.
+Se un valore, come $T[A,1]$, venisse richiesto una seconda volta, sarebbe letto dalla tabella senza ripetere le chiamate.
 
 
 

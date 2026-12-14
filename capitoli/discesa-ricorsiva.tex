@@ -90,7 +90,7 @@ Siano $A\eprod{} A\alpha_{1}| \cdots | A\alpha_{n}|\beta_{1}| \cdots | \beta_{m}
 che hanno la variabile $A$ come membro sinistro, dove nessuna delle $\alpha_{i}$ è uguale a $\varepsilon$: le forme
 sentenziali risultanti che non hanno la variabile $A$ all'inizio sono nella forma
 $\beta_{i}\alpha_{k_{1}}\cdots \alpha_{k_{l}}$, con $l\ge 0$.
-Un insieme di produzioni che porta alle stesse forme sentenziali è:\lepo{serve un esempio}
+Un insieme di produzioni che porta alle stesse forme sentenziali è:
 
 \begin{gather}
 I \to \beta_{1}| \cdots | \beta_{m}\\
@@ -112,6 +112,23 @@ A_{i} \to \alpha_{1}\alpha| \cdots | \alpha_{m}\alpha
 dove $A_{j} \to \alpha_{1}| \cdots | \alpha_{m}$ sono le produzioni che hanno $A_{j}$ come membro sinistro.
 È obbligatorio procedere a queste sostituzioni dopo avere eliminato tutte le produzioni ricorsive dirette a sinistra per
 per valori di $j$ crescenti, altrimenti potremmo introdurre nuove produzioni nella forma $A_{k} \to A_{h}\alpha$ con $h<k$.
+
+\begin{example}\label{exa:eliminazione-ricorsione-sinistra}
+Consideriamo le produzioni $A\to A\mathtt{a} | A\mathtt{b} | \mathtt{c}$, ricorsive a sinistra, che generano il
+linguaggio $\mathtt{c}(\mathtt{a}|\mathtt{b})\kleene$.
+Qui $\alpha_{1}=\mathtt{a}$, $\alpha_{2}=\mathtt{b}$ e $\beta_{1}=\mathtt{c}$, quindi la trasformazione produce
+\begin{gather*}
+I \to \mathtt{c}\\
+F \to \mathtt{a} | \mathtt{b}\\
+C \to FC | F\\
+A \to IC | I.
+\end{gather*}
+La parola $\mathtt{cab}$ viene derivata nella grammatica originale da
+$A\sprod{} A\mathtt{b}\sprod{} A\mathtt{a}\mathtt{b}\sprod{} \mathtt{cab}$ e nella nuova da
+$A\sprod{} IC\sprod{} \mathtt{c}C\sprod{} \mathtt{c}FC\sprod{} \mathtt{ca}C\sprod{} \mathtt{ca}F\sprod{} \mathtt{cab}$.
+Nella nuova grammatica ogni passo di derivazione consuma un terminale prima di ricorrere,
+pertanto un parser a discesa ricorsiva non entra più in un ciclo infinito.
+\end{example}
 
 \subsection{Fattorizzazione a sinistra}\label{sec:left-factoring}
 

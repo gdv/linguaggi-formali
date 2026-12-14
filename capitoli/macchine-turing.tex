@@ -1,7 +1,8 @@
 \chapter{Macchine di Turing}\label{cha:macchine-di-turing}
 
-Nascono in risposta al problema di Hilbert, che si chiedeva se esiste un algoritmo per dimostrare teoremi.
-Esistono comunque funzioni non calcolabili con le macchine di Turing:
+La Macchina di Turing è un modello limitato che, al tempo stesso, è in grado di simulare un computer reale.
+La sua utilità consiste nel permettere di studiare che cosa \textbf{non} è calcolabile.
+Infatti dimostreremo che esistono comunque funzioni non calcolabili con le macchine di Turing:
 $|\{ f:\mathbb{N}\to\{0,1\} \}| > |\mathbb{N}|$, ovvero ci sono più funzioni che macchine di Turing.
 Siamo interessati a studiare la calcolabilità (computabilità).
 Esiste un programma che calcola una certa funzione? Se non esiste, $f$ è indecidibile. Se sì, in quanto tempo è calcolabile (complessità computazionale), quante mosse e quante celle del nastro sono necessarie?\\
@@ -229,82 +230,82 @@ Si possono avere delle estensioni della macchina di Turing:
 \begin{itemize}
 \item macchina non deterministica; anziché una sequenza di ID avremmo un albero. Non si aggiunge comunque potenza di calcolo, perché posso simulare una nondet con una det che esplora questo albero
 \item MdT multinastro
-	  Hanno un numero finito di nastri. In una mossa guarda lo stato del controllo e il simbolo sotto ciascuna delle testine, si muove in un nuovo stato, scrive un nuovo simbolo per ogni nastro e si muove indipendentemente su ogni nastro:
-	  \begin{center}
-	  \includegraphics{2025-01-16_15-15.png}
+          Hanno un numero finito di nastri. In una mossa guarda lo stato del controllo e il simbolo sotto ciascuna delle testine, si muove in un nuovo stato, scrive un nuovo simbolo per ogni nastro e si muove indipendentemente su ogni nastro:
+          \begin{center}
+          \includegraphics{2025-01-16_15-15.png}
 
 
-	  % \psscalebox{1.0 1.0} % Change this value to rescale the drawing.
-	  % {
-	  % \begin{pspicture}(0,-3.01)(9.540835,3.01)
-	  % \psframe[linecolor=black, linewidth=0.04, dimen=outer](6.0,3.01)(3.6,0.61)
-	  % \psframe[linecolor=black, linewidth=0.04, dimen=outer](8.8,-0.99)(0.8,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](4.8,0.61)(4.8,-0.19)(4.0,-0.19)
-	  % \psline[linecolor=black, linewidth=0.04](1.6,-0.99)(1.6,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](2.4,-0.99)(2.4,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](3.2,-0.99)(3.2,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](4.0,-0.99)(4.0,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](4.8,-0.99)(4.8,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](5.6,-0.99)(5.6,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](6.4,-0.99)(6.4,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](7.2,-0.99)(7.2,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04](8.0,-0.99)(8.0,-1.79)
-	  %%%%%%%%%% \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](0.0,-0.99)(0.8,-0.99)
-	  % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](0.0,-1.79)(0.8,-1.79)
-	  % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.8,-0.99)(9.6,-0.99)
-	  % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.8,-1.79)(9.6,-1.79)
-	  % \psdots[linecolor=black, dotsize=0.08](4.0,2.61)
-	  % \psdots[linecolor=black, dotsize=0.08](5.6,2.61)
-	  % \psdots[linecolor=black, dotsize=0.08](5.6,1.81)
-	  % \psdots[linecolor=black, dotsize=0.08](5.2,1.01)
-	  % \psdots[linecolor=black, dotsize=0.08](4.4,1.01)
-	  % \psdots[linecolor=black, dotsize=0.08](4.8,2.61)
-	  % \psdots[linecolor=black, dotsize=0.08](4.0,1.81)
-	  % \psdots[linecolor=black, dotsize=0.08](4.0,1.01)
-	  % \psdots[linecolor=black, dotsize=0.08](5.6,1.01)
-	  % \psdots[linecolor=black, dotsize=0.08](4.8,1.01)
-	  % \psdots[linecolor=black, dotsize=0.08](4.4,2.61)
-	  % \psdots[linecolor=black, dotsize=0.08](5.2,2.61)
-	  % \psdots[linecolor=black, dotsize=0.08](5.6,2.21)
-	  % \psdots[linecolor=black, dotsize=0.08](5.6,1.41)
-	  % \psdots[linecolor=black, dotsize=0.08](4.0,2.21)
-	  % \psdots[linecolor=black, dotsize=0.08](4.0,1.41)
-	  % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(3.6,-0.19)(3.6,-0.99)
-	  % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(4.8,1.81)(4.0,2.61)
-	  % \psline[linecolor=black, linewidth=0.04](4.0,-0.19)(3.6,-0.19)
-	  % \rput[bl](6.62,-1.47){$x_n$}
-	  % \rput[bl](5.04,-1.41){\ldots }
-	  % \rput[bl](5.92,-1.39){\ldots }
-	  % \rput[bl](7.42,-1.51){B}
-	  % \rput[bl](8.26,-1.51){B}
-	  % \rput[bl](2.74,-1.51){B}
-	  % \rput[bl](1.96,-1.49){B}
-	  % \rput[bl](1.06,-1.47){B}
-	  % \psframe[linecolor=black, linewidth=0.04, dimen=outer](8.76,-2.19)(0.76,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](1.56,-2.19)(1.56,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](2.36,-2.19)(2.36,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](3.16,-2.19)(3.16,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](3.96,-2.19)(3.96,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](4.76,-2.19)(4.76,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](5.56,-2.19)(5.56,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](6.36,-2.19)(6.36,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](7.16,-2.19)(7.16,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04](7.96,-2.19)(7.96,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.76,-2.19)(9.56,-2.19)
-	  % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.76,-2.99)(9.56,-2.99)
-	  % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(4.16,0.59)(4.16,-2.21)
-	  % \rput[bl](6.58,-2.67){$x_n$}
-	  % \rput[bl](5.0,-2.61){\ldots }
-	  % \rput[bl](5.88,-2.59){\ldots }
-	  % \rput[bl](7.38,-2.71){B}
-	  % \rput[bl](8.22,-2.71){B}
-	  % \rput[bl](2.7,-2.71){B}
-	  % \rput[bl](1.92,-2.69){B}
-	  % \rput[bl](1.02,-2.67){B}
-	  % \end{pspicture}
-	  % }
+          % \psscalebox{1.0 1.0} % Change this value to rescale the drawing.
+          % {
+          % \begin{pspicture}(0,-3.01)(9.540835,3.01)
+          % \psframe[linecolor=black, linewidth=0.04, dimen=outer](6.0,3.01)(3.6,0.61)
+          % \psframe[linecolor=black, linewidth=0.04, dimen=outer](8.8,-0.99)(0.8,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](4.8,0.61)(4.8,-0.19)(4.0,-0.19)
+          % \psline[linecolor=black, linewidth=0.04](1.6,-0.99)(1.6,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](2.4,-0.99)(2.4,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](3.2,-0.99)(3.2,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](4.0,-0.99)(4.0,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](4.8,-0.99)(4.8,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](5.6,-0.99)(5.6,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](6.4,-0.99)(6.4,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](7.2,-0.99)(7.2,-1.79)
+          % \psline[linecolor=black, linewidth=0.04](8.0,-0.99)(8.0,-1.79)
+          %%%%%%%%%% \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](0.0,-0.99)(0.8,-0.99)
+          % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](0.0,-1.79)(0.8,-1.79)
+          % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.8,-0.99)(9.6,-0.99)
+          % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.8,-1.79)(9.6,-1.79)
+          % \psdots[linecolor=black, dotsize=0.08](4.0,2.61)
+          % \psdots[linecolor=black, dotsize=0.08](5.6,2.61)
+          % \psdots[linecolor=black, dotsize=0.08](5.6,1.81)
+          % \psdots[linecolor=black, dotsize=0.08](5.2,1.01)
+          % \psdots[linecolor=black, dotsize=0.08](4.4,1.01)
+          % \psdots[linecolor=black, dotsize=0.08](4.8,2.61)
+          % \psdots[linecolor=black, dotsize=0.08](4.0,1.81)
+          % \psdots[linecolor=black, dotsize=0.08](4.0,1.01)
+          % \psdots[linecolor=black, dotsize=0.08](5.6,1.01)
+          % \psdots[linecolor=black, dotsize=0.08](4.8,1.01)
+          % \psdots[linecolor=black, dotsize=0.08](4.4,2.61)
+          % \psdots[linecolor=black, dotsize=0.08](5.2,2.61)
+          % \psdots[linecolor=black, dotsize=0.08](5.6,2.21)
+          % \psdots[linecolor=black, dotsize=0.08](5.6,1.41)
+          % \psdots[linecolor=black, dotsize=0.08](4.0,2.21)
+          % \psdots[linecolor=black, dotsize=0.08](4.0,1.41)
+          % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(3.6,-0.19)(3.6,-0.99)
+          % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(4.8,1.81)(4.0,2.61)
+          % \psline[linecolor=black, linewidth=0.04](4.0,-0.19)(3.6,-0.19)
+          % \rput[bl](6.62,-1.47){$x_n$}
+          % \rput[bl](5.04,-1.41){\ldots }
+          % \rput[bl](5.92,-1.39){\ldots }
+          % \rput[bl](7.42,-1.51){B}
+          % \rput[bl](8.26,-1.51){B}
+          % \rput[bl](2.74,-1.51){B}
+          % \rput[bl](1.96,-1.49){B}
+          % \rput[bl](1.06,-1.47){B}
+          % \psframe[linecolor=black, linewidth=0.04, dimen=outer](8.76,-2.19)(0.76,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](1.56,-2.19)(1.56,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](2.36,-2.19)(2.36,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](3.16,-2.19)(3.16,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](3.96,-2.19)(3.96,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](4.76,-2.19)(4.76,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](5.56,-2.19)(5.56,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](6.36,-2.19)(6.36,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](7.16,-2.19)(7.16,-2.99)
+          % \psline[linecolor=black, linewidth=0.04](7.96,-2.19)(7.96,-2.99)
+          % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.76,-2.19)(9.56,-2.19)
+          % \psline[linecolor=black, linewidth=0.04, linestyle=dashed, dash=0.17638889cm 0.10583334cm](8.76,-2.99)(9.56,-2.99)
+          % \psline[linecolor=black, linewidth=0.04, arrowsize=0.05291667cm 2.0,arrowlength=1.4,arrowinset=0.0]{->}(4.16,0.59)(4.16,-2.21)
+          % \rput[bl](6.58,-2.67){$x_n$}
+          % \rput[bl](5.0,-2.61){\ldots }
+          % \rput[bl](5.88,-2.59){\ldots }
+          % \rput[bl](7.38,-2.71){B}
+          % \rput[bl](8.22,-2.71){B}
+          % \rput[bl](2.7,-2.71){B}
+          % \rput[bl](1.92,-2.69){B}
+          % \rput[bl](1.02,-2.67){B}
+          % \end{pspicture}
+          % }
 
-	  \end{center}
+          \end{center}
 \end{itemize}
 si ha il seguente teorema:
 \begin{theorem}
@@ -351,7 +352,7 @@ Ogni linguaggio accettato da una DTM M2 è anche accettato da una DTM M1 tale ch
 \begin{itemize}
 \item La testina di M1 non va mai a sinistra della posizione iniziale
 \item M1 non scrive mai un Blank:
-	  $$B^{'}\not\in\Gamma \mbox{  e scrive }B^{'} \mbox{ al posto di } B$$
+          $$B^{'}\not\in\Gamma \mbox{  e scrive }B^{'} \mbox{ al posto di } B$$
 \end{itemize}
 \end{theorem}
 Consideriamo ora una MdT tradizionale con il nastro:
@@ -791,8 +792,11 @@ $$L_e=\{M|\,L(M)=\emptyset\}$$
 $$L_{ne}=\{M\,|\,L(M)\neq\emptyset\}$$
 \end{example}
 
-\subsection{Il teorema di Rice}\label{sec:rice}
+\section{Il teorema di Rice}\label{sec:rice}
 
+\begin{theorem}\label{thm:rice}
+Sia $P$ una proprietà
+\end{theorem}
 
 %%% Local Variables:
 %%% mode: LaTeX

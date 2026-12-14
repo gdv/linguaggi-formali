@@ -5,6 +5,23 @@
 Una strategia di parsing relativamente semplice consiste nel provare tutte le
 produzioni della grammatica, visitando l'albero delle soluzioni in modo ricorsivo.
 
+\begin{example}\label{exa:parser-ricorsivo}
+Consideriamo la grammatica con le sole produzioni $S\to \mathtt{a}S\mathtt{b} \mid \mathtt{ab}$ e il testo
+$T=\mathtt{aabb}$.
+Il parser parte dalla forma sentenziale $S$ e prova in ordine tutte le produzioni con testa $S$.
+Ogni forma sentenziale ottenuta viene confrontata con $T$: se i terminali iniziali non coincidono con il prefisso di $T$,
+oppure se la forma sentenziale è già troppo lunga, il parser scarta quel ramo e torna indietro (\emph{backtracking})
+provando la produzione successiva.
+Qui la produzione $S\to \mathtt{a}S\mathtt{b}$ porta a $\mathtt{a}S\mathtt{b}$, che è compatibile con $T$;
+la sua espansione con $S\to \mathtt{a}S\mathtt{b}$ porta a $\mathtt{aa}S\mathtt{bb}$, che è scartata perchè ogni ulteriore
+espansione produrrebbe un testo più lungo di $T$, mentre con $S\to\mathtt{ab}$ si ottiene $\mathtt{aabb}=T$.
+La produzione $S\to \mathtt{ab}$ applicata alla radice porta invece a $\mathtt{ab}\neq T$ ed è scartata.
+
+\begin{center}
+\includestandalone[width=24em]{parse-02-01}
+\end{center}
+\end{example}
+
 %%% Local Variables:
 %%% mode: LaTeX
 %%% TeX-master: "../libro-linguaggi"

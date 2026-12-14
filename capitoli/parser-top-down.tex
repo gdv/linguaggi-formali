@@ -84,12 +84,24 @@ questo caso si introduce una foglia etichettata $A$.
 \includestandalone[width=18em]{parse-01-02}
 
 Il passo successivo cercherà di espandere l'albero, ancora una volta introducendo figli della foglia più a sinistra che,
-in questo caso, è etichettata $A$ e considerando la produzione $A\to \mathtt{(}S \mathtt{+} N)$.
+in questo caso, è etichettata $A$ e considerando la produzione $A\to S \mathtt{+} N$.
 
 \includestandalone[width=18em]{parse-01-03}
 
-Continuando ad identificare produzioni da applicare alle foglie, il processo continua finchè non viene prodotto l'albero
-intero.\gdv{Completare esempio}
+Il passo successivo espande la foglia $S$ più a sinistra con la produzione $S\to P$ e poi la foglia $P$ con la
+produzione $P\to N \mathtt{*} S$.
+
+\includestandalone[width=18em]{parse-01-04}
+
+Ora la foglia più a sinistra etichettata da una variabile è $N$, che viene espansa con $N\to \mathtt{2}$ e produce il
+primo simbolo del testo.
+Poi si espande l'ultima $S$ con $S\to A$ e infine $A\to \mathtt{(}N \mathtt{+} N\mathtt{)}$.
+
+\includestandalone[width=18em]{parse-01-05}
+
+Continuando ad identificare produzioni da applicare alle foglie ($N\to \mathtt{7}$, $N\to \mathtt{8}$ e, per ultima,
+$N\to \mathtt{4}$), il processo continua finchè non viene prodotto l'albero
+intero.
 
 \includestandalone[width=18em]{parse-01-99}
 

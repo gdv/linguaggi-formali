@@ -7,8 +7,121 @@
 	\frametitle{Linguaggi e Computabilità: Lezione 28}
 \begin{enumerate}
 \item
-Passaggio Espressioni regolari a $\epsilon$-NFA
+Esercizi riepilogativi
 \end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Esercizio 1}
+Si consideri il linguaggio
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero\uno \zero^{n+m} \due^{2n} \uno^{m+1} : m \ge 1, n \ge 0\}$.
+\begin{enumerate}
+\item Definire una grammatica libera dal contesto che lo genera.
+\item Mostrare una derivazione e il relativo albero di derivazione per la parola \zero\uno\zero\zero\due\due\uno\uno.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Esercizio 2}
+	Si consideri la seguente grammatica $G$:\\
+$S\to \zero AB\due\due\ |\ S\zero$\\
+$A\to \uno\ |\ \epsilon$\\
+$B\to ABS\ |\ \uno\zero$
+\begin{enumerate}
+\item Applicare il procedimento che genera direttamente dalla grammatica $G$ sopra descritta il \textbf{PDA non
+  deterministico} che riconosce il linguaggio generato da $G$.
+\item Mostrare la sequenza di configurazioni (descrizioni istantanee, ID), cioè la computazione svolta dall'automa
+ottenuto al punto precedente, per la parola di input \zero\uno\uno\zero\due\due\zero.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Esercizio 3}
+\noindent
+	Si consideri la Macchina di Turing definita dalla funzione di transizione riportata sotto, dove $q_0$ è lo stato iniziale e $B$ rappresenta il blank, mostrare la sequenza di configurazioni (descrizioni istantanee, ID), cioè la computazione svolta dalla MdT, per la parola di input \zero\uno\due\uno\zero\zero.
+
+\vspace{1em}
+\begin{tabular}{r|cccc}\hline
+$\delta$ & \zero & \uno & $B$ & \due \\\hline
+$q_0$ & $(q_0, \due, R)$ & $(q_0, \zero, R)$ & $(q_1, B, L)$ & $(q_0, \uno, R)$\\
+$q_1$ & $(q_2, \due, L)$ &  &  & $(q_2, \zero, L)$\\
+$q_2$ & $(q_2, \due, L)$ &  & $(q_3, \uno, R)$ & $(q_2, \zero, L)$\\
+$q_3$ & $(q_3, \zero, L)$ &  &  & $(q_3, \due, L)$\\
+\hline
+\end{tabular}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Esercizio 4}
+Si consideri il linguaggio
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \uno^{m} \zero^{n} \uno^{m+1} : m \ge 1, n \ge 0\}$.
+\begin{enumerate}
+\item Definire una grammatica libera dal contesto che lo genera.
+\item Mostrare una derivazione e il relativo albero di derivazione per la parola \uno\uno\zero\zero\uno\uno\uno.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Esercizio 5}
+Si consideri il linguaggio
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \uno^{m} \zero^{n} \uno^{m-1} : m \ge 1, n \ge 0\}$.
+\begin{enumerate}
+\item Definire una grammatica libera dal contesto che lo genera.
+\item Mostrare una derivazione e il relativo albero di derivazione per la parola \uno\uno\zero\zero\uno.
+\end{enumerate}
+\end{frame}
+
+
+
+\begin{frame}
+	\frametitle{Esercizio 6}
+	Si consideri la seguente grammatica $G$:\\
+$S\to \zero S | \uno\ |\ S\zero | \uno A$\\
+$A\to \uno\ | BB |\ \epsilon$\\
+$B\to S\zero\ |\ \zero$
+\begin{enumerate}
+\item Applicare il procedimento che genera direttamente dalla grammatica $G$ sopra descritta il \textbf{PDA non
+  deterministico} che riconosce il linguaggio generato da $G$.
+\item Mostrare la sequenza di configurazioni (descrizioni istantanee, ID), cioè la computazione svolta dall'automa
+ottenuto al punto precedente, per la parola di input \zero\uno\uno\zero.
+\end{enumerate}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Esercizio 7}
+\noindent
+	Si consideri la Macchina di Turing definita dalla funzione di transizione riportata sotto, dove $q_0$ è lo stato iniziale e $B$ rappresenta il blank, mostrare la sequenza di configurazioni (descrizioni istantanee, ID), cioè la computazione svolta dalla MdT, per la parola di input \zero\tre\uno\due\zero\uno.
+
+\vspace{1em}	
+\begin{tabular}{r|ccccc}\hline
+$\delta$ & \zero & \uno & \due & \tre & $B$ \\\hline
+$q_0$ & $(q_0, \due, R)$ & $(q_0, \tre, R)$ & $(q_0, \zero, R)$ & $(q_0, \uno, R)$ & $(q_1, B, L)$\\
+$q_1$ & $(q_2, \tre, L)$ &  & $(q_2, \uno, L)$ & $(q_1, \zero, L)$ & \\
+$q_2$ & $(q_2, \tre, L)$ & $(q_2, \due, L)$ & $(q_2, \zero, L)$ & $(q_3, \uno, R)$ & \\
+$q_3$ & $(q_3, \uno, R)$ &  & $(q_3, \tre, R)$ & $(q_3, \zero, R)$ & \\
+\hline
+\end{tabular}
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{Esercizio 8}
+\noindent
+	Si consideri la Macchina di Turing definita dalla funzione di transizione riportata sotto, dove $q_0$ è lo stato iniziale e $B$ rappresenta il blank, mostrare la sequenza di configurazioni (descrizioni istantanee, ID), cioè la computazione svolta dalla MdT, per la parola di input \zero\uno\due\uno\zero\due.
+
+\vspace{1em}	
+\begin{tabular}{r|cccc}\hline
+$\delta$ & \zero & \uno & \due & $B$ \\\hline
+$q_0$ & $(q_1, \zero, R)$ & $(q_2, \due, R)$ & $(q_0, \due, L)$ & \\
+$q_1$ &  & $(q_1, \uno, R)$ & $(q_3, \uno, R)$ & \\
+$q_2$ & $(q_2, \due, L)$ & $(q_2, \uno, R)$ & $(q_3, \uno, L)$ & \\
+$q_3$ &  & $(q_2, \zero, R)$ &  & $(q_1, \due, R)$\\
+\hline
+\end{tabular}
 \end{frame}
 
 
