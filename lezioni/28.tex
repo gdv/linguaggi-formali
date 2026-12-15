@@ -124,5 +124,41 @@ $q_3$ &  & $(q_2, \zero, R)$ &  & $(q_1, \due, R)$\\
 \end{tabular}
 \end{frame}
 
+\begin{frame}
+	\frametitle{Esercizio 9}
+Si consideri il linguaggio
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{m} \due \uno^{n} \zero\due^{n+m} : m \ge 0, n \ge 0\}$.
+\begin{enumerate}
+\item Definire una grammatica libera dal contesto che lo genera.
+\item Mostrare una derivazione e il relativo albero di derivazione per la parola \zero\due\uno\zero\due\due
+\end{enumerate}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Esercizio 10}
+Dire se i seguenti linguaggi hanno la proprietà di prefisso
+
+\begin{itemize}
+	\item
+$L_{1} = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{n+1} \due^{n} : n \ge 0\}$.
+	\item
+$L_{2} = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{m} \uno^{n} \due^{n} : n \ge 0, m \ge 0\}$.
+	\item
+$L_{3} = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{2mn} \due^{n} : n \ge 0, m \ge 0\}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Esercizio 11}
+Si consideri il linguaggio
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{n+m} \due^{n+1} : m > 0, n \ge 0\}$.
+\begin{enumerate}
+	\item Definire una DPDA che lo riconosce, giustificando se riconosce per stato finale o pila vuota
+	\item
+		  Definire una CFG per $L$
+\item Partendo dalla grammatica, costruire il PDA non deterministico che riconosce $L$
+\end{enumerate}
+\end{frame}
+
 
 \end{document}
