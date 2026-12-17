@@ -1,0 +1,26 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{pgfplots}
+\usepackage{forest}
+\usepackage{import}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,graphs,positioning}
+
+\begin{document}
+\usetikzlibrary{automata,positioning}
+\begin{tikzpicture}[level distance=2cm,
+  level 1/.style={sibling distance=7cm},
+  level 2/.style={sibling distance=4.5cm},
+  ok/.style={text=green!50!black},
+  ko/.style={text=red}]
+\node {$S$}
+child {node {$\mathtt{a}S\mathtt{b}$}
+  edge from parent node[above left] {$S\to \mathtt{a}S\mathtt{b}$}
+  child {node[ko] {$\mathtt{aa}S\mathtt{bb}$ $\times$}
+    edge from parent node[above left] {$S\to \mathtt{a}S\mathtt{b}$}}
+  child {node[ok] {$\mathtt{aabb}$ $\surd$}
+    edge from parent node[above right] {$S\to \mathtt{ab}$}}}
+child {node[ko] {$\mathtt{ab}$ $\times$}
+  edge from parent node[above right] {$S\to \mathtt{ab}$}};
+\end{tikzpicture}
+
+\end{document}

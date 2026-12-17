@@ -1,0 +1,22 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{pgfplots}
+\usepackage{forest}
+\usepackage{import}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,graphs,positioning}
+
+\begin{document}
+\usetikzlibrary{automata,positioning}
+\begin{tikzpicture}[level distance=1.3cm,
+  level 1/.style={sibling distance=1.8cm},
+  level 2/.style={sibling distance=1.5cm}]
+\node {S}
+child {node {$\mathtt{a}$}}
+child {node {A}
+  child {node {A}
+    child {node {$\mathtt{b}$}}}
+  child {node {$\mathtt{b}$}}}
+child {node {$\mathtt{c}$}};
+\end{tikzpicture}
+
+\end{document}

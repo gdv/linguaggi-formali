@@ -1,0 +1,31 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{pgfplots}
+\usepackage{forest}
+\usepackage{import}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,graphs,positioning}
+
+\begin{document}
+\usetikzlibrary{automata,positioning}
+\begin{tikzpicture}
+\useasboundingbox (-3.3,0.2) rectangle (3.3,-7.2);
+\node {S}
+child {
+  node {A}
+  child {node {S}
+    child {node {P}
+      child {node {N}
+        child {node {2}}}
+      child {node {*}}
+      child {node {S}
+        child {node {A}
+          child {node {(}}
+          child {node {N}}
+          child {node {+}}
+          child {node {N}}
+          child {node {)}}}}}}
+  child {node {+}}
+  child {node {N}}};
+\end{tikzpicture}
+
+\end{document}
