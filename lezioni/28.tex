@@ -19,6 +19,8 @@ $L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero\uno \zero^{n+m} \due^{2n} 
 \begin{enumerate}
 \item Definire una grammatica libera dal contesto che lo genera.
 \item Mostrare una derivazione e il relativo albero di derivazione per la parola \zero\uno\zero\zero\due\due\uno\uno.
+\item Definire un DPDA che riconosce il linguaggio $L$, giustificando se 
+    riconosce per stato finale o pila vuota
 \end{enumerate}
 \end{frame}
 
@@ -131,6 +133,8 @@ $L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{m} \due \uno^{n} \zero\du
 \begin{enumerate}
 \item Definire una grammatica libera dal contesto che lo genera.
 \item Mostrare una derivazione e il relativo albero di derivazione per la parola \zero\due\uno\zero\due\due
+\item Definire un DPDA che riconosce il linguaggio $L$, giustificando se 
+    riconosce per stato finale o pila vuota
 \end{enumerate}
 \end{frame}
 
@@ -151,9 +155,10 @@ $L_{3} = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{2mn} \due^{n
 \begin{frame}
 	\frametitle{Esercizio 11}
 Si consideri il linguaggio
-$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{n+m} \due^{n+1} : m > 0, n \ge 0\}$.
+$L = \{w \in \{\zero, \uno, \due\}\kleene : w = \zero^{n} \uno^{n+m} \due^{m+1} : m > 0, n \ge 0\}$.
 \begin{enumerate}
-	\item Definire una DPDA che lo riconosce, giustificando se riconosce per stato finale o pila vuota
+    \item Definire un DPDA che lo riconosce, giustificando se riconosce 
+        per stato finale o pila vuota
 	\item
 		  Definire una CFG per $L$
 \item Partendo dalla grammatica, costruire il PDA non deterministico che riconosce $L$
