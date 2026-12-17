@@ -1,0 +1,25 @@
+\documentclass[border=10pt,tikz]{standalone}
+\usepackage{pgfplots}
+\usepackage{forest}
+\usepackage{import}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,graphs,positioning}
+
+\begin{document}
+\begin{tikzpicture}[level distance=1.6cm, font=\small,
+  level 1/.style={sibling distance=3.8cm},
+  level 2/.style={sibling distance=3cm},
+  every node/.style={align=center}]
+\node {$T[S,1]=6$}
+  child {node {$T[\&(A\,!\mathtt{1}),1]=0$}
+    child {node {$T[A,1]=4$}
+      child {node {$T[A,2]=2$}
+        child {node {$T[A,3]=0$}}}}
+    child {node {$T[!\mathtt{1},5]=0$}}}
+  child {node {$T[\mathtt{0}^{*},1]=2$}}
+  child {node {$T[B,3]=4$}
+    child {node {$T[B,4]=2$}
+      child {node {$T[B,5]=0$}}}}
+  child {node {$T[!.,7]=0$}};
+\end{tikzpicture}
+\end{document}
